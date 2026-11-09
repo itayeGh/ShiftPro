@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "183310457599",
+    "project_id": "shiftpro-af337",
+    "storage_bucket": "shiftpro-af337.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183310457599:android:fe5f6b7af4ec8bbd910aca",
+        "android_client_info": {
+          "package_name": "com.example.shiftpro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6MTrBr4bVLtVRTUof2R1aISt4WLYoEa8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
