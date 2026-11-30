@@ -49,9 +49,14 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
     private ListView lvScheduleRequests;
     private TableLayout tableWeeklySchedule;
 
+    private TextView tvCurrentGroup;
+    private Button btnSwitchGroup;
+    private Button btnLogOut;
+
     private DatabaseReference rootRef;
     private DatabaseReference scheduleRef;
     private DatabaseReference groupsRef;
+    private ValueEventListener scheduleListener;
 
     private List<ScheduleRequestModel> requestList;
     private ScheduleAdapter adapter;
@@ -85,6 +90,10 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
         lvScheduleRequests = (ListView) findViewById(R.id.lvScheduleRequests);
         tableWeeklySchedule = (TableLayout) findViewById(R.id.tableWeeklySchedule);
 
+        tvCurrentGroup = (TextView) findViewById(R.id.tvCurrentGroup);
+        btnSwitchGroup = (Button) findViewById(R.id.btnSwitchGroup);
+        btnLogOut = (Button) findViewById(R.id.btnLogOut);
+
         ArrayAdapter<String> daysAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, daysOfWeek);
         daysAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerDays.setAdapter(daysAdapter);
@@ -115,14 +124,36 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
             }
         });
 
+        // מאזין ללחיצה על כפתור החלפת קבוצת עבודה
+        btnSwitchGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showGroupSelectionDialog();
+            }
+        });
+
+        // מאזין ללחיצה על כפתור התנתקות מהמערכת
+        btnLogOut.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutUser();
+            }
+        });
+
         // בדיקה האם העובד כבר בחר קבוצת עבודה. אם לא - נציג דיאלוג כניסה / יצירת קבוצה
         SharedPreferences prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
-        currentGroup = prefs.getString(KEY_GROUP, "");
+        boolean changeGroup = getIntent().getBooleanExtra("CHANGE_GROUP", false);
 
-        if (currentGroup.equals("")) {
+        if (changeGroup) {
             showGroupSelectionDialog();
         } else {
-            initGroupSchedule(currentGroup);
+            currentGroup = prefs.getString(KEY_GROUP, "");
+            if (currentGroup.equals("")) {
+                showGroupSelectionDialog();
+            } else {
+                updateCurrentGroupUI(currentGroup);
+                initGroupSchedule(currentGroup);
+            }
         }
 
         // ניהול בקשות משמרת (אישור מנהל או מחיקה)
@@ -208,7 +239,9 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
         builder.setNegativeButton("ביטול", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                finish();
+                if (currentGroup == null || currentGroup.equals("")) {
+                    finish();
+                }
             }
         });
 
@@ -275,6 +308,13 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    // עדכון תצוגת קבוצת העבודה ב-UI
+    private void updateCurrentGroupUI(String groupName) {
+        if (tvCurrentGroup != null) {
+            tvCurrentGroup.setText("קבוצת עבודה: " + groupName);
+        }
+    }
+
     // שמירת הקבוצה ב-SharedPreferences ואתחול נתוני הטבלה
     private void saveGroupAndInit(String groupName) {
         SharedPreferences.Editor editor = getSharedPreferences(PREF_NAME, MODE_PRIVATE).edit();
@@ -282,8 +322,25 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
         editor.apply();
 
         currentGroup = groupName;
+        updateCurrentGroupUI(groupName);
         Toast.makeText(this, "התחברת לקבוצה: " + groupName, Toast.LENGTH_SHORT).show();
         initGroupSchedule(groupName);
+    }
+
+    // פונקציית התנתקות מהמערכת ומחיקת הקבוצה השמורה
+    private void logoutUser() {
+        FirebaseAuth.getInstance().signOut();
+
+        SharedPreferences.Editor editor = getSharedPreferences(PREF_NAME, MODE_PRIVATE).edit();
+        editor.remove(KEY_GROUP);
+        editor.apply();
+
+        Toast.makeText(WeeklyScheduleActivity.this, "התנתקת מהמערכת בהצלחה", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(WeeklyScheduleActivity.this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     // אתחול חיבור ל-Firebase עבור הקבוצה הנבחרת
@@ -333,7 +390,11 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
 
     // טעינת בקשות המשמרות של הקבוצה הנוכחית מ-Firebase
     private void loadRequestsFromFirebase() {
-        scheduleRef.addValueEventListener(new ValueEventListener() {
+        if (scheduleRef != null && scheduleListener != null) {
+            scheduleRef.removeEventListener(scheduleListener);
+        }
+
+        scheduleListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 requestList.clear();
@@ -358,7 +419,11 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
                 Toast.makeText(WeeklyScheduleActivity.this, "שגיאה בטעינת הנתונים", Toast.LENGTH_SHORT).show();
             }
-        });
+        };
+
+        if (scheduleRef != null) {
+            scheduleRef.addValueEventListener(scheduleListener);
+        }
     }
 
     // עדכון הטבלה הפיזית (פנוי / תפוס)

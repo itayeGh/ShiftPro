@@ -75,6 +75,43 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Current Work Group Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tvHomeCurrentGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="קבוצת עבודה: טוען..."
+                    android:textColor="#0D47A1"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSwitchGroupHome"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="החלף / בחר קבוצת עבודה"
+                    android:textSize="14sp"
+                    android:layout_marginTop="10dp"
+                    app:backgroundTint="#0D47A1"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Navigation Buttons -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOpenShift"
@@ -83,6 +120,7 @@
             android:text="תיעוד משמרת חדשה"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -92,7 +130,7 @@
             android:text="היסטוריית משמרות"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
-            app:backgroundTint="#1976D2"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -102,7 +140,7 @@
             android:text="סיכום חודשי"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
-            app:backgroundTint="#388E3C"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -112,7 +150,7 @@
             android:text="הגדרות שכר"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
-            app:backgroundTint="#F57C00"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -122,7 +160,7 @@
             android:text="ימי מחלה"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
-            app:backgroundTint="#C2185B"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -132,7 +170,7 @@
             android:text="סידור עבודה וטבלת משמרות"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"
-            app:backgroundTint="#00897B"
+            app:backgroundTint="#0D47A1"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton

@@ -61,9 +61,7 @@ public class ShiftActivity extends AppCompatActivity {
         btnSaveShift = (Button) findViewById(R.id.btnSaveShift);
         btnHome = (Button) findViewById(R.id.btnHome);
 
-        // מילוי אוטומטי של התאריך הנוכחי בטופס
-        String currentDate = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-        etShiftDate.setText(currentDate);
+
 
         // שליפת תעריפי השכר המעודכנים של העובד מ-Firebase
         userRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -102,17 +100,7 @@ public class ShiftActivity extends AppCompatActivity {
         });
     }
 
-    // טיפול בלחיצה על כפתור החזור בסרגל העליון
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            Intent intent = new Intent(ShiftActivity.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
+
 
     // פונקציה המחשבת שעות, שעות נוספות, שכר כולל ושומרת את המשמרת ב-Firebase
     private void saveShiftToFirebase() {

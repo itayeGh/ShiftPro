@@ -40,13 +40,14 @@ public class MainActivity extends AppCompatActivity {
         tvHomeTotalPay = (TextView) findViewById(R.id.tvHomeTotalPay);
         tvHomeTotalHours = (TextView) findViewById(R.id.tvHomeTotalHours);
 
-        // קישור כפתורי הניווט מה-XML למשתנים בקוד
+        // קישור כפתורי הניווט והקבוצה מה-XML למשתנים בקוד
         MaterialButton btnOpenShift = (MaterialButton) findViewById(R.id.btnOpenShift);
         MaterialButton btnOpenHistory = (MaterialButton) findViewById(R.id.btnOpenHistory);
         MaterialButton btnOpenSummary = (MaterialButton) findViewById(R.id.btnOpenSummary);
         MaterialButton btnOpenWageRates = (MaterialButton) findViewById(R.id.btnOpenWageRates);
         MaterialButton btnOpenSickDays = (MaterialButton) findViewById(R.id.btnOpenSickDays);
         MaterialButton btnOpenSchedule = (MaterialButton) findViewById(R.id.btnOpenSchedule);
+        MaterialButton btnSwitchGroupHome = (MaterialButton) findViewById(R.id.btnSwitchGroupHome);
         MaterialButton btnLogOut = (MaterialButton) findViewById(R.id.btnLogOut);
 
         // הגדרת מאזין ללחיצה על כפתור תיעוד משמרת חדשה - פתיחת ShiftActivity
@@ -103,13 +104,25 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // הגדרת מאזין ללחיצה על כפתור התנתקות (Logout) - ניתוק מ-Firebase Auth וחזרה למסך ההתחברות
+        // הגדרת מאזין ללחיצה על כפתור החלפת קבוצת עבודה - מעבר לדיאלוג בחירת קבוצה ב-WeeklyScheduleActivity
+        btnSwitchGroupHome.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, WeeklyScheduleActivity.class);
+                intent.putExtra("CHANGE_GROUP", true);
+                startActivity(intent);
+            }
+        });
+
+        // הגדרת מאזין ללחיצה על כפתור התנתקות (Logout) - ניתוק מ-Firebase Auth ומחיקת הקבוצה השמורה
         btnLogOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 FirebaseAuth.getInstance().signOut();
+                getSharedPreferences("ShiftProPrefs", MODE_PRIVATE).edit().remove("current_work_group").apply();
+
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();
             }
@@ -169,5 +182,24 @@ public class MainActivity extends AppCompatActivity {
                 // טיפול בשגיאה במידת הצורך
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateCurrentGroupDisplay();
+    }
+
+    // עדכון קבוצת העבודה המוצגת במסך הבית מתוך SharedPreferences
+    private void updateCurrentGroupDisplay() {
+        TextView tvHomeCurrentGroup = (TextView) findViewById(R.id.tvHomeCurrentGroup);
+        if (tvHomeCurrentGroup != null) {
+            String currentGroup = getSharedPreferences("ShiftProPrefs", MODE_PRIVATE).getString("current_work_group", "");
+            if (currentGroup.equals("")) {
+                tvHomeCurrentGroup.setText("קבוצת עבודה: לא נבחרה");
+            } else {
+                tvHomeCurrentGroup.setText("קבוצת עבודה: " + currentGroup);
+            }
+        }
     }
 }

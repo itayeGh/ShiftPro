@@ -20,7 +20,49 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="8dp" />
+
+        <!-- הצגת קבוצת העבודה הנוכחית -->
+        <TextView
+            android:id="@+id/tvCurrentGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="קבוצת עבודה: טוען..."
+            android:textColor="#00897B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- כפתורי ניהול קבוצת עבודה והתנתקות -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSwitchGroup"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="החלף קבוצה"
+                android:textSize="14sp"
+                app:backgroundTint="#F57C00"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogOut"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="התנתק מהמערכת"
+                android:textSize="14sp"
+                app:backgroundTint="#D32F2F"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
 
         <!-- Physical Weekly Table Card -->
         <com.google.android.material.card.MaterialCardView
