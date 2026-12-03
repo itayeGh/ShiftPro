@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F6F8"
+    android:background="@color/pastel_bg"
     android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="ניהול ימי מחלה"
-        android:textColor="#1A1A1A"
+        android:textColor="@color/pastel_rose_accent"
         android:textSize="22sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -22,8 +22,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="2dp">
+        app:cardCornerRadius="14dp"
+        app:cardBackgroundColor="@color/pastel_card"
+        app:strokeColor="@color/pastel_stroke"
+        app:strokeWidth="1dp"
+        app:cardElevation="3dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -35,6 +38,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
+                android:textColorHint="@color/text_muted"
+                app:hintTextColor="@color/pastel_rose_accent"
+                app:boxStrokeColor="@color/pastel_rose_accent"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -42,6 +48,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="תאריך (YYYY-MM-DD)"
+                    android:textColor="@color/text_primary"
                     android:inputType="date" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -49,6 +56,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
+                android:textColorHint="@color/text_muted"
+                app:hintTextColor="@color/pastel_rose_accent"
+                app:boxStrokeColor="@color/pastel_rose_accent"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -56,6 +66,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="סיבה / הערה"
+                    android:textColor="@color/text_primary"
                     android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -63,6 +74,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                android:textColorHint="@color/text_muted"
+                app:hintTextColor="@color/pastel_rose_accent"
+                app:boxStrokeColor="@color/pastel_rose_accent"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -70,6 +84,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="סכום תגמול מחלה בשח"
+                    android:textColor="@color/text_primary"
                     android:inputType="numberDecimal" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -78,7 +93,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:text="הוסף יום מחלה"
-                app:cornerRadius="8dp" />
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/pastel_rose_accent"
+                app:cornerRadius="10dp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -94,10 +113,13 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnHome"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="54dp"
         android:text="חזור למסך הבית"
+        android:textColor="@color/text_secondary"
         android:textSize="16sp"
-        app:backgroundTint="#607D8B"
+        app:strokeColor="@color/pastel_stroke"
+        app:strokeWidth="1.5dp"
+        app:backgroundTint="@color/pastel_card_secondary"
         app:cornerRadius="12dp" />
 
 </LinearLayout>

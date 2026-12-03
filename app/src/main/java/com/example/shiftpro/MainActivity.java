@@ -40,15 +40,15 @@ public class MainActivity extends AppCompatActivity {
         tvHomeTotalPay = (TextView) findViewById(R.id.tvHomeTotalPay);
         tvHomeTotalHours = (TextView) findViewById(R.id.tvHomeTotalHours);
 
-        // קישור כפתורי הניווט והקבוצה מה-XML למשתנים בקוד
-        MaterialButton btnOpenShift = (MaterialButton) findViewById(R.id.btnOpenShift);
-        MaterialButton btnOpenHistory = (MaterialButton) findViewById(R.id.btnOpenHistory);
-        MaterialButton btnOpenSummary = (MaterialButton) findViewById(R.id.btnOpenSummary);
-        MaterialButton btnOpenWageRates = (MaterialButton) findViewById(R.id.btnOpenWageRates);
-        MaterialButton btnOpenSickDays = (MaterialButton) findViewById(R.id.btnOpenSickDays);
-        MaterialButton btnOpenSchedule = (MaterialButton) findViewById(R.id.btnOpenSchedule);
-        MaterialButton btnSwitchGroupHome = (MaterialButton) findViewById(R.id.btnSwitchGroupHome);
-        MaterialButton btnLogOut = (MaterialButton) findViewById(R.id.btnLogOut);
+        // קישור כפתורי/כרטיסי הניווט והקבוצה מה-XML למשתנים בקוד
+        View btnOpenShift = findViewById(R.id.btnOpenShift);
+        View btnOpenHistory = findViewById(R.id.btnOpenHistory);
+        View btnOpenSummary = findViewById(R.id.btnOpenSummary);
+        View btnOpenWageRates = findViewById(R.id.btnOpenWageRates);
+        View btnOpenSickDays = findViewById(R.id.btnOpenSickDays);
+        View btnOpenSchedule = findViewById(R.id.btnOpenSchedule);
+        View btnSwitchGroupHome = findViewById(R.id.btnSwitchGroupHome);
+        View btnLogOut = findViewById(R.id.btnLogOut);
 
         // הגדרת מאזין ללחיצה על כפתור תיעוד משמרת חדשה - פתיחת ShiftActivity
         btnOpenShift.setOnClickListener(new View.OnClickListener() {

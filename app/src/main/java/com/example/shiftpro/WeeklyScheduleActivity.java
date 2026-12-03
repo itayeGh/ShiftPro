@@ -162,41 +162,78 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 final ScheduleRequestModel req = requestList.get(position);
 
-                // בדיקת הרשאות מנהל לפי המייל itayerez497@gmail.com
-                FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-                boolean isAdmin = user != null && "itayerez497@gmail.com".equalsIgnoreCase(user.getEmail());
+                checkIfAdmin(new AdminCheckCallback() {
+                    @Override
+                    public void onResult(final boolean isAdmin) {
+                        CharSequence[] options;
+                        if (isAdmin) {
+                            options = new CharSequence[]{"אשר משמרת כמנהל (שבץ בטבלה)", "מחק בקשה"};
+                        } else {
+                            options = new CharSequence[]{"מחק בקשה (עובד)"};
+                        }
 
-                CharSequence[] options;
-                if (isAdmin) {
-                    options = new CharSequence[]{"אשר משמרת כמנהל (שבץ בטבלה)", "מחק בקשה"};
-                } else {
-                    options = new CharSequence[]{"מחק בקשה (עובד)"};
-                }
+                        new AlertDialog.Builder(WeeklyScheduleActivity.this)
+                                .setTitle("ניהול בקשת משמרת")
+                                .setItems(options, new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        if (isAdmin && which == 0) {
+                                            // אישור משמרת כמנהל
+                                            req.setStatus("מאושר על ידי מנהל");
+                                            scheduleRef.child(req.getId()).setValue(req).addOnCompleteListener(task -> {
+                                                if (task.isSuccessful()) {
+                                                    Toast.makeText(WeeklyScheduleActivity.this, "המשמרת אושרה ושובצה בטבלה!", Toast.LENGTH_SHORT).show();
+                                                }
+                                            });
+                                        } else {
+                                            // מחיקת בקשה
+                                            scheduleRef.child(req.getId()).removeValue().addOnCompleteListener(task -> {
+                                                if (task.isSuccessful()) {
+                                                    Toast.makeText(WeeklyScheduleActivity.this, "הבקשה נמחקה", Toast.LENGTH_SHORT).show();
+                                                }
+                                            });
+                                        }
+                                    }
+                                })
+                                .show();
+                    }
+                });
+            }
+        });
+    }
 
-                new AlertDialog.Builder(WeeklyScheduleActivity.this)
-                        .setTitle("ניהול בקשת משמרת")
-                        .setItems(options, new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-                                if (isAdmin && which == 0) {
-                                    // אישור משמרת כמנהל
-                                    req.setStatus("מאושר על ידי מנהל");
-                                    scheduleRef.child(req.getId()).setValue(req).addOnCompleteListener(task -> {
-                                        if (task.isSuccessful()) {
-                                            Toast.makeText(WeeklyScheduleActivity.this, "המשמרת אושרה ושובצה בטבלה!", Toast.LENGTH_SHORT).show();
-                                        }
-                                    });
-                                } else {
-                                    // מחיקת בקשה
-                                    scheduleRef.child(req.getId()).removeValue().addOnCompleteListener(task -> {
-                                        if (task.isSuccessful()) {
-                                            Toast.makeText(WeeklyScheduleActivity.this, "הבקשה נמחקה", Toast.LENGTH_SHORT).show();
-                                        }
-                                    });
-                                }
-                            }
-                        })
-                        .show();
+    private interface AdminCheckCallback {
+        void onResult(boolean isAdmin);
+    }
+
+    // פונקציית עזר לבדיקה האם המשתמש המחובר הוא מנהל הקבוצה הנוכחית
+    private void checkIfAdmin(final AdminCheckCallback callback) {
+        final FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || currentGroup == null || currentGroup.isEmpty()) {
+            callback.onResult(false);
+            return;
+        }
+
+        if ("itayerez497@gmail.com".equalsIgnoreCase(user.getEmail())) {
+            callback.onResult(true);
+            return;
+        }
+
+        groupsRef.child(currentGroup).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String adminUid = snapshot.child("adminUid").getValue(String.class);
+                String adminEmail = snapshot.child("adminEmail").getValue(String.class);
+
+                boolean isAdmin = (adminUid != null && adminUid.equals(user.getUid()))
+                        || (adminEmail != null && user.getEmail() != null && adminEmail.equalsIgnoreCase(user.getEmail()));
+
+                callback.onResult(isAdmin);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onResult(false);
             }
         });
     }
@@ -262,14 +299,21 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
                         }
 
                         if (isCreation) {
-                            // בדיקה ושמירת קבוצה חדשה ב-Firebase
+                            // בדיקה ושמירת קבוצה חדשה ב-Firebase - המשתמש שיוצר את הקבוצה הופך למנהל שלה אוטומטית
                             groupsRef.child(groupName).addListenerForSingleValueEvent(new ValueEventListener() {
                                 @Override
                                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                                     if (snapshot.exists()) {
                                         Toast.makeText(WeeklyScheduleActivity.this, "הקבוצה כבר קיימת. בחר שם אחר או הצטרף אליה.", Toast.LENGTH_LONG).show();
                                     } else {
+                                        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
                                         groupsRef.child(groupName).child("password").setValue(password);
+                                        if (user != null) {
+                                            groupsRef.child(groupName).child("adminUid").setValue(user.getUid());
+                                            if (user.getEmail() != null) {
+                                                groupsRef.child(groupName).child("adminEmail").setValue(user.getEmail());
+                                            }
+                                        }
                                         saveGroupAndInit(groupName);
                                         dialog.dismiss();
                                     }
@@ -309,10 +353,22 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
     }
 
     // עדכון תצוגת קבוצת העבודה ב-UI
-    private void updateCurrentGroupUI(String groupName) {
+    private void updateCurrentGroupUI(final String groupName) {
         if (tvCurrentGroup != null) {
             tvCurrentGroup.setText("קבוצת עבודה: " + groupName);
         }
+        checkIfAdmin(new AdminCheckCallback() {
+            @Override
+            public void onResult(boolean isAdmin) {
+                if (tvCurrentGroup != null && groupName != null && groupName.equals(currentGroup)) {
+                    if (isAdmin) {
+                        tvCurrentGroup.setText("קבוצת עבודה: " + groupName + " (מנהל)");
+                    } else {
+                        tvCurrentGroup.setText("קבוצת עבודה: " + groupName);
+                    }
+                }
+            }
+        });
     }
 
     // שמירת הקבוצה ב-SharedPreferences ואתחול נתוני הטבלה
@@ -440,7 +496,7 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
 
             TextView tvDay = new TextView(this);
             tvDay.setText(day);
-            tvDay.setTextColor(Color.parseColor("#1A1A1A"));
+            tvDay.setTextColor(Color.parseColor("#0F172A"));
             tvDay.setTextSize(14f);
             tvDay.setPadding(8, 8, 8, 8);
             tvDay.setGravity(android.view.Gravity.CENTER);
@@ -450,10 +506,10 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
             String morningKey = day + "_בוקר";
             if (assignedShiftsMap.containsKey(morningKey)) {
                 tvMorning.setText("תפוס:\n" + assignedShiftsMap.get(morningKey));
-                tvMorning.setTextColor(Color.parseColor("#C62828"));
+                tvMorning.setTextColor(Color.parseColor("#B91C1C"));
             } else {
                 tvMorning.setText("פנוי");
-                tvMorning.setTextColor(Color.parseColor("#2E7D32"));
+                tvMorning.setTextColor(Color.parseColor("#047857"));
             }
             tvMorning.setTextSize(13f);
             tvMorning.setPadding(8, 8, 8, 8);
@@ -464,10 +520,10 @@ public class WeeklyScheduleActivity extends AppCompatActivity {
             String eveningKey = day + "_ערב";
             if (assignedShiftsMap.containsKey(eveningKey)) {
                 tvEvening.setText("תפוס:\n" + assignedShiftsMap.get(eveningKey));
-                tvEvening.setTextColor(Color.parseColor("#C62828"));
+                tvEvening.setTextColor(Color.parseColor("#B91C1C"));
             } else {
                 tvEvening.setText("פנוי");
-                tvEvening.setTextColor(Color.parseColor("#2E7D32"));
+                tvEvening.setTextColor(Color.parseColor("#047857"));
             }
             tvEvening.setTextSize(13f);
             tvEvening.setPadding(8, 8, 8, 8);

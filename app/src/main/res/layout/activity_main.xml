@@ -3,92 +3,59 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6F8"
+    android:background="@color/pastel_bg"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp"
+        android:padding="16dp"
         android:gravity="center_horizontal">
 
         <!-- App Header / Title -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ShiftPro - ניהול שעות ושכר"
-            android:textColor="#1A1A1A"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="מעקב חכם אחר משמרות, שכר והטבות"
-            android:textColor="#666666"
-            android:textSize="14sp"
-            android:layout_marginBottom="24dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SHIFTPRO"
+                android:textColor="@color/pastel_blue_accent"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
 
-        <!-- Quick Summary Card -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="מערכת ניהול משמרות ושכר"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Quick Summary & Group Status Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:cardElevation="4dp">
+            app:cardBackgroundColor="@color/pastel_card"
+            app:strokeColor="@color/pastel_stroke"
+            app:strokeWidth="1dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="שכר מצטבר משוער החודש"
-                    android:textColor="#555555"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvHomeTotalPay"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="₪0.00"
-                    android:textColor="#2E7D32"
-                    android:textSize="32sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="6dp" />
-
-                <TextView
-                    android:id="@+id/tvHomeTotalHours"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="סהכ שעות: 0.0"
-                    android:textColor="#666666"
-                    android:textSize="14sp"
-                    android:layout_marginTop="4dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Current Work Group Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:cardElevation="4dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
+                android:padding="18dp"
                 android:gravity="center">
 
                 <TextView
@@ -96,91 +63,415 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="קבוצת עבודה: טוען..."
-                    android:textColor="#0D47A1"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/pastel_blue_accent"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSwitchGroupHome"
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="החלף / בחר קבוצת עבודה"
-                    android:textSize="14sp"
-                    android:layout_marginTop="10dp"
-                    app:backgroundTint="#0D47A1"
-                    app:cornerRadius="10dp" />
+                    android:layout_height="1dp"
+                    android:background="@color/pastel_stroke"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="שכר מצטבר משוער החודש"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvHomeTotalPay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₪0.00"
+                    android:textColor="@color/pastel_green_accent"
+                    android:textSize="34sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:id="@+id/tvHomeTotalHours"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="סהכ שעות: 0.0"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Navigation Buttons -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenShift"
+        <!-- Section Title -->
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="תיעוד משמרת חדשה"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:text="תפריט לפעולות מהירות"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenHistory"
+        <!-- 2-Column Bright Pastel Pressable Square Grid Rows -->
+        <!-- Row 1: Shift Entry & Shift History -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="היסטוריית משמרות"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenSummary"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="סיכום חודשי"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+            <!-- Square 1: New Shift (Pastel Blue) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenShift"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_blue_bg"
+                app:strokeColor="@color/pastel_blue_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenWageRates"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="הגדרות שכר"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenSickDays"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="ימי מחלה"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_add"
+                        app:tint="@color/pastel_blue_accent"
+                        android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenSchedule"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="סידור עבודה וטבלת משמרות"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp"
-            app:backgroundTint="#0D47A1"
-            app:cornerRadius="12dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="תיעוד משמרת"
+                        android:textColor="@color/pastel_blue_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogOut"
+            <!-- Square 2: History (Pastel Lavender/Purple) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenHistory"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_purple_bg"
+                app:strokeColor="@color/pastel_purple_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_history"
+                        app:tint="@color/pastel_purple_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="היסטוריית משמרות"
+                        android:textColor="@color/pastel_purple_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Row 2: Monthly Summary & Wage Rates -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="התנתק מהמערכת"
-            android:textSize="16sp"
-            app:backgroundTint="#D32F2F"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <!-- Square 3: Monthly Summary (Pastel Mint/Emerald) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenSummary"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_green_bg"
+                app:strokeColor="@color/pastel_green_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_chart"
+                        app:tint="@color/pastel_green_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="סיכום חודשי"
+                        android:textColor="@color/pastel_green_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Square 4: Wage Rates (Pastel Amber/Peach) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenWageRates"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_amber_bg"
+                app:strokeColor="@color/pastel_amber_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_settings"
+                        app:tint="@color/pastel_amber_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="הגדרות שכר"
+                        android:textColor="@color/pastel_amber_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Row 3: Sick Days & Schedule -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <!-- Square 5: Sick Days (Pastel Rose/Pink) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenSickDays"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_rose_bg"
+                app:strokeColor="@color/pastel_rose_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_medical"
+                        app:tint="@color/pastel_rose_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ימי מחלה"
+                        android:textColor="@color/pastel_rose_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Square 6: Schedule (Pastel Cyan/Teal) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenSchedule"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_cyan_bg"
+                app:strokeColor="@color/pastel_cyan_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_calendar"
+                        app:tint="@color/pastel_cyan_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="סידור עבודה"
+                        android:textColor="@color/pastel_cyan_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Row 4: Work Group Switch & Logout -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- Square 7: Work Group (Pastel Indigo) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnSwitchGroupHome"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_indigo_bg"
+                app:strokeColor="@color/pastel_indigo_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_group"
+                        app:tint="@color/pastel_indigo_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="קבוצת עבודה"
+                        android:textColor="@color/pastel_indigo_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Square 8: Logout (Pastel Red) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnLogOut"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="@color/pastel_red_bg"
+                app:strokeColor="@color/pastel_red_accent"
+                app:strokeWidth="1.5dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_cyber_logout"
+                        app:tint="@color/pastel_red_accent"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="התנתקות"
+                        android:textColor="@color/pastel_red_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F6F8"
+    android:background="@color/pastel_bg"
     android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="היסטוריית משמרות"
-        android:textColor="#1A1A1A"
+        android:textColor="@color/pastel_purple_accent"
         android:textSize="22sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -29,10 +29,13 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnHome"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="54dp"
         android:text="חזור למסך הבית"
+        android:textColor="@color/text_secondary"
         android:textSize="16sp"
-        app:backgroundTint="#607D8B"
+        app:strokeColor="@color/pastel_stroke"
+        app:strokeWidth="1.5dp"
+        app:backgroundTint="@color/pastel_card_secondary"
         app:cornerRadius="12dp" />
 
 </LinearLayout>

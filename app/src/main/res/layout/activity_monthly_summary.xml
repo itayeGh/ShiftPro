@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6F8"
+    android:background="@color/pastel_bg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -16,20 +16,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="סיכום חודשי"
-            android:textColor="#1A1A1A"
+            android:textColor="@color/pastel_green_accent"
             android:textSize="22sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="20dp" />
 
         <!-- Total Pay Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="#E8F5E9"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="14dp"
+            app:cardBackgroundColor="@color/pastel_green_bg"
+            app:strokeColor="@color/pastel_green_accent"
+            app:strokeWidth="1.5dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -42,18 +44,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="סך שכר מצטבר חודשי"
-                    android:textColor="#2E7D32"
-                    android:textSize="16sp" />
+                    android:textColor="@color/pastel_green_accent"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvTotalMonthlyPay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="₪0.00"
-                    android:textColor="#1B5E20"
-                    android:textSize="32sp"
+                    android:textColor="@color/pastel_green_accent"
+                    android:textSize="34sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="8dp" />
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -62,9 +64,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="#E3F2FD"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="14dp"
+            app:cardBackgroundColor="@color/pastel_blue_bg"
+            app:strokeColor="@color/pastel_blue_accent"
+            app:strokeWidth="1.5dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -77,18 +81,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="סך שעות עבודה"
-                    android:textColor="#1565C0"
-                    android:textSize="16sp" />
+                    android:textColor="@color/pastel_blue_accent"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvTotalMonthlyHours"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0.0 שעות"
-                    android:textColor="#0D47A1"
+                    android:textColor="@color/pastel_blue_accent"
                     android:textSize="28sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="8dp" />
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -97,9 +101,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="#FFF3E0"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="14dp"
+            app:cardBackgroundColor="@color/pastel_amber_bg"
+            app:strokeColor="@color/pastel_amber_accent"
+            app:strokeWidth="1.5dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -111,7 +117,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="מידע נוסף וימי מחלה"
-                    android:textColor="#EF6C00"
+                    android:textColor="@color/pastel_amber_accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
@@ -121,7 +127,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="ימי מחלה שנצברו: 0\nחישוב שעות נוספות והחזרי נסיעות כלולים בסיכום."
-                    android:textColor="#444444"
+                    android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -130,10 +136,13 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHome"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="חזור למסך הבית"
+            android:textColor="@color/text_secondary"
             android:textSize="16sp"
-            app:backgroundTint="#607D8B"
+            app:strokeColor="@color/pastel_stroke"
+            app:strokeWidth="1.5dp"
+            app:backgroundTint="@color/pastel_card_secondary"
             app:cornerRadius="12dp" />
 
     </LinearLayout>

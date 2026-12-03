@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6F8"
+    android:background="@color/pastel_bg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,26 +15,26 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="טבלת משמרות שבועית (תפוס / פנוי)"
-            android:textColor="#1A1A1A"
-            android:textSize="20sp"
+            android:text="טבלת משמרות שבועית"
+            android:textColor="@color/pastel_cyan_accent"
+            android:textSize="22sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="6dp" />
 
-        <!-- הצגת קבוצת העבודה הנוכחית -->
+        <!-- Current Work Group Display -->
         <TextView
             android:id="@+id/tvCurrentGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="קבוצת עבודה: טוען..."
-            android:textColor="#00897B"
-            android:textSize="16sp"
+            android:textColor="@color/pastel_cyan_accent"
+            android:textSize="15sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="16dp" />
 
-        <!-- כפתורי ניהול קבוצת עבודה והתנתקות -->
+        <!-- Square Management Buttons -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,9 +48,13 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="6dp"
                 android:text="החלף קבוצה"
+                android:textColor="@color/pastel_amber_accent"
                 android:textSize="14sp"
-                app:backgroundTint="#F57C00"
-                app:cornerRadius="8dp" />
+                android:textStyle="bold"
+                app:strokeColor="@color/pastel_amber_accent"
+                app:strokeWidth="1.5dp"
+                app:backgroundTint="@color/pastel_amber_bg"
+                app:cornerRadius="10dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogOut"
@@ -58,10 +62,14 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:layout_marginStart="6dp"
-                android:text="התנתק מהמערכת"
+                android:text="התנתק"
+                android:textColor="@color/pastel_red_accent"
                 android:textSize="14sp"
-                app:backgroundTint="#D32F2F"
-                app:cornerRadius="8dp" />
+                android:textStyle="bold"
+                app:strokeColor="@color/pastel_red_accent"
+                app:strokeWidth="1.5dp"
+                app:backgroundTint="@color/pastel_red_bg"
+                app:cornerRadius="10dp" />
         </LinearLayout>
 
         <!-- Physical Weekly Table Card -->
@@ -69,8 +77,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp">
+            app:cardCornerRadius="14dp"
+            app:cardBackgroundColor="@color/pastel_card"
+            app:strokeColor="@color/pastel_stroke"
+            app:strokeWidth="1dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -82,12 +93,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="מפת משמרות שבועית"
-                    android:textColor="#00897B"
+                    android:textColor="@color/pastel_cyan_accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginBottom="10dp" />
 
-                <!-- Table Container -->
                 <TableLayout
                     android:id="@+id/tableWeeklySchedule"
                     android:layout_width="match_parent"
@@ -96,26 +106,26 @@
 
                     <!-- Header Row -->
                     <TableRow
-                        android:background="#E0F2F1"
+                        android:background="@color/pastel_cyan_bg"
                         android:padding="6dp">
                         <TextView
                             android:text="יום בשבוע"
                             android:textStyle="bold"
-                            android:textColor="#004D40"
+                            android:textColor="@color/pastel_cyan_accent"
                             android:gravity="center"
-                            android:padding="4dp" />
+                            android:padding="6dp" />
                         <TextView
                             android:text="משמרת בוקר"
                             android:textStyle="bold"
-                            android:textColor="#004D40"
+                            android:textColor="@color/pastel_cyan_accent"
                             android:gravity="center"
-                            android:padding="4dp" />
+                            android:padding="6dp" />
                         <TextView
                             android:text="משמרת ערב"
                             android:textStyle="bold"
-                            android:textColor="#004D40"
+                            android:textColor="@color/pastel_cyan_accent"
                             android:gravity="center"
-                            android:padding="4dp" />
+                            android:padding="6dp" />
                     </TableRow>
 
                 </TableLayout>
@@ -128,8 +138,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp">
+            app:cardCornerRadius="14dp"
+            app:cardBackgroundColor="@color/pastel_card"
+            app:strokeColor="@color/pastel_stroke"
+            app:strokeWidth="1dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -141,7 +154,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="הגשת בקשת משמרת / שיבוץ"
-                    android:textColor="#1976D2"
+                    android:textColor="@color/pastel_cyan_accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="12dp" />
@@ -149,7 +162,10 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColorHint="@color/text_muted"
+                    app:hintTextColor="@color/pastel_cyan_accent"
+                    app:boxStrokeColor="@color/pastel_cyan_accent"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -157,6 +173,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="שם העובד"
+                        android:textColor="@color/text_primary"
                         android:inputType="textPersonName" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -165,15 +182,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="בחר יום בשבוע:"
-                    android:textColor="#444444"
-                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
                     android:layout_marginBottom="4dp" />
 
                 <Spinner
                     android:id="@+id/spinnerDays"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@drawable/ic_launcher_background"
+                    android:layout_height="48dp"
                     android:layout_marginBottom="12dp" />
 
                 <!-- Spinner for Shift Type -->
@@ -181,14 +197,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="בחר סוג משמרת:"
-                    android:textColor="#444444"
-                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
                     android:layout_marginBottom="4dp" />
 
                 <Spinner
                     android:id="@+id/spinnerShifts"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="48dp"
                     android:layout_marginBottom="16dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -196,7 +212,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:text="שלח בקשת משמרת"
-                    app:cornerRadius="8dp" />
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/pastel_cyan_accent"
+                    app:cornerRadius="10dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -204,8 +224,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="רשימת הבקשות (לחיצה לאישור מנהל או מחיקה)"
-            android:textColor="#555555"
-            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
             android:layout_marginBottom="8dp" />
 
         <ListView
@@ -219,10 +239,13 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHome"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="חזור למסך הבית"
+            android:textColor="@color/text_secondary"
             android:textSize="16sp"
-            app:backgroundTint="#607D8B"
+            app:strokeColor="@color/pastel_stroke"
+            app:strokeWidth="1.5dp"
+            app:backgroundTint="@color/pastel_card_secondary"
             app:cornerRadius="12dp" />
 
     </LinearLayout>

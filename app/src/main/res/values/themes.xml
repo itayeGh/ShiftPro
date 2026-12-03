@@ -1,8 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.ShiftPro" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/pastel_blue_accent</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorContainer">@color/pastel_card</item>
+        <item name="android:windowBackground">@color/pastel_bg</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <style name="Theme.ShiftPro" parent="Base.Theme.ShiftPro" />

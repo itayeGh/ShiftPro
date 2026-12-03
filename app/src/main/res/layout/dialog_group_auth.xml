@@ -4,12 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+    android:background="@color/pastel_card"
     android:padding="20dp">
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
+        android:textColorHint="@color/text_muted"
+        app:hintTextColor="@color/pastel_blue_accent"
+        app:boxStrokeColor="@color/pastel_blue_accent"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -17,12 +21,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="שם קבוצת עבודה"
+            android:textColor="@color/text_primary"
             android:inputType="text" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColorHint="@color/text_muted"
+        app:hintTextColor="@color/pastel_blue_accent"
+        app:boxStrokeColor="@color/pastel_blue_accent"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -30,6 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="סיסמת קבוצה"
+            android:textColor="@color/text_primary"
             android:inputType="textPassword" />
     </com.google.android.material.textfield.TextInputLayout>
 

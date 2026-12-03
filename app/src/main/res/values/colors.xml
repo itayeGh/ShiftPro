@@ -2,4 +2,40 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Bright Pastel Palette -->
+    <color name="pastel_bg">#F8FAFC</color>
+    <color name="pastel_card">#FFFFFF</color>
+    <color name="pastel_card_secondary">#F1F5F9</color>
+    <color name="pastel_stroke">#E2E8F0</color>
+
+    <!-- Pastel Accent Colors & Backgrounds -->
+    <color name="pastel_blue_bg">#E0F2FE</color>
+    <color name="pastel_blue_accent">#0284C7</color>
+
+    <color name="pastel_purple_bg">#F3E8FF</color>
+    <color name="pastel_purple_accent">#7E22CE</color>
+
+    <color name="pastel_green_bg">#D1FAE5</color>
+    <color name="pastel_green_accent">#047857</color>
+
+    <color name="pastel_amber_bg">#FEF3C7</color>
+    <color name="pastel_amber_accent">#B45309</color>
+
+    <color name="pastel_rose_bg">#FFE4E6</color>
+    <color name="pastel_rose_accent">#BE123C</color>
+
+    <color name="pastel_cyan_bg">#CCFBF1</color>
+    <color name="pastel_cyan_accent">#0F766E</color>
+
+    <color name="pastel_indigo_bg">#E0E7FF</color>
+    <color name="pastel_indigo_accent">#4338CA</color>
+
+    <color name="pastel_red_bg">#FEE2E2</color>
+    <color name="pastel_red_accent">#B91C1C</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#94A3B8</color>
 </resources>
